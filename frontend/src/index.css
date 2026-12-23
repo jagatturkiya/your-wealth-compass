@@ -1,47 +1,80 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 /* =========================================================
-   HERO REFERRAL CORNER SPLIT (Fintech Editorial Typography)
+   FULL-BG ADVISOR NAME WALL + SOFT BLACK CENTER FADE MASK
    ========================================================= */
-.ff-hero-ref-corners {
+.ff-hero-ref-wall {
   position: absolute;
-  inset: 0;
+  inset: -4% -12%;
   z-index: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(10px, 2vh, 22px);
   pointer-events: none;
   user-select: none;
   overflow: hidden;
 }
 
-.ff-hero-ref-corner {
-  position: absolute;
+.ff-hero-ref-wall-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(28px, 4vw, 64px);
+  white-space: nowrap;
+}
+
+.ff-hero-ref-wall-row.is-offset {
+  transform: translateX(-8%);
+}
+
+.ff-hero-ref-wall-word {
   font-family: 'Space Grotesk', var(--font-sans);
   font-weight: 700;
-  font-size: clamp(64px, 11.5vw, 184px);
-  line-height: 0.88;
-  letter-spacing: -0.045em;
+  font-size: clamp(46px, 8.5vw, 128px);
+  line-height: 0.96;
+  letter-spacing: -0.03em;
   text-transform: uppercase;
-  white-space: nowrap;
-  max-width: 78vw;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  color: rgba(255, 255, 255, 0.08);
+  flex-shrink: 0;
 }
 
-.ff-hero-ref-top-right {
-  top: 76px;
-  right: 28px;
-  text-align: right;
-  color: rgba(255, 255, 255, 0.05);
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.02) 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
+/* Soft plain black radial vignette behind centered hero content so advisor name never overlaps text */
+.ff-hero-center-mask {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 52% 52% at 50% 50%,
+    rgba(7, 8, 12, 0.98) 0%,
+    rgba(7, 8, 12, 0.92) 38%,
+    rgba(7, 8, 12, 0.5) 66%,
+    rgba(7, 8, 12, 0) 100%
+  );
 }
 
-.ff-hero-ref-bottom-left {
-  bottom: 22px;
-  left: 28px;
-  text-align: left;
-  color: transparent;
-  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.09);
+/* =========================================================
+   SCROLL REVEAL ANIMATION
+   ========================================================= */
+.ff-scroll-reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ff-scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ff-scroll-reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
 }
 
 /* =========================================================
@@ -94,6 +127,15 @@
   margin: 0;
 }
 
+.ff-welcome-ref-subname {
+  margin-top: 16px;
+  font-family: 'Space Grotesk', var(--font-sans);
+  font-size: clamp(18px, 2.5vw, 26px);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: rgba(243, 239, 230, 0.78);
+}
+
 @keyframes ffWelcomeScreenFade {
   0% { opacity: 0; }
   18% { opacity: 1; }
@@ -109,22 +151,25 @@
 }
 
 @media (max-width: 768px) {
-  .ff-hero-ref-corner {
-    font-size: clamp(40px, 13.5vw, 76px);
-    letter-spacing: -0.04em;
-    max-width: 88vw;
+  .ff-hero-ref-wall {
+    inset: -2% -20%;
+    gap: 14px;
   }
-  .ff-hero-ref-top-right {
-    top: 66px;
-    right: 16px;
-    background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.025) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
+  .ff-hero-ref-wall-row {
+    gap: 24px;
   }
-  .ff-hero-ref-bottom-left {
-    bottom: 18px;
-    left: 16px;
-    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.11);
+  .ff-hero-ref-wall-word {
+    font-size: clamp(44px, 13.5vw, 72px);
+    color: rgba(255, 255, 255, 0.085);
+  }
+  .ff-hero-center-mask {
+    background: radial-gradient(
+      ellipse 88% 48% at 50% 50%,
+      rgba(7, 8, 12, 0.98) 0%,
+      rgba(7, 8, 12, 0.9) 42%,
+      rgba(7, 8, 12, 0.45) 70%,
+      rgba(7, 8, 12, 0) 100%
+    );
   }
 }
 
@@ -132,7 +177,7 @@
    9.8/10 LUXURY INSTITUTIONAL DESIGN SYSTEM (Apple / Stripe / Mercury)
    ========================================================= */
 :root {
-  --font-serif: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 
@@ -559,15 +604,26 @@ body {
 }
 
 @media (max-width: 600px) {
+  .ff-nav-actions {
+    gap: 5px !important;
+  }
+  .ff-nav-assessments-btn {
+    padding: 5px 7px !important;
+    font-size: 10.5px !important;
+    height: 29px !important;
+    border-radius: 7px !important;
+    gap: 3px !important;
+  }
   .ff-nav-consultant-btn {
-    padding: 6px 9px !important;
-    font-size: 11.5px !important;
-    border-radius: 8px !important;
-    gap: 4px !important;
+    padding: 5px 8px !important;
+    font-size: 10.5px !important;
+    height: 29px !important;
+    border-radius: 7px !important;
+    gap: 3px !important;
   }
   .ff-nav-consultant-btn svg {
-    width: 13px !important;
-    height: 13px !important;
+    width: 12px !important;
+    height: 12px !important;
   }
   .ff-consultant-label-full {
     display: none;
@@ -576,14 +632,15 @@ body {
     display: inline;
   }
   .ff-nav-new-btn {
-    padding: 6px 11px !important;
-    font-size: 12px !important;
-    border-radius: 8px !important;
-    gap: 4px !important;
+    padding: 5px 9px !important;
+    font-size: 10.5px !important;
+    height: 29px !important;
+    border-radius: 7px !important;
+    gap: 3px !important;
   }
   .ff-nav-new-btn svg {
-    width: 13px !important;
-    height: 13px !important;
+    width: 12px !important;
+    height: 12px !important;
   }
 }
 
@@ -1495,9 +1552,9 @@ html, body, #root, .ff-app-container {
     box-sizing: border-box !important;
   }
   .ff-brand {
-    font-size: clamp(13.5px, 3.9vw, 16px) !important;
+    font-size: clamp(12.5px, 3.4vw, 14.5px) !important;
     white-space: nowrap !important;
-    letter-spacing: -0.035em !important;
+    letter-spacing: -0.025em !important;
     margin: 0 !important;
     padding: 0 !important;
     font-weight: 700 !important;

@@ -42,6 +42,7 @@ function MainContent() {
   const [pendingPrefillData, setPendingPrefillData] = useState(null);
   const [referralAdvisor, setReferralAdvisor] = useState(null);
   const [showReferralSplash, setShowReferralSplash] = useState(false);
+  const [showHomeSplash, setShowHomeSplash] = useState(false);
 
   // Sync user details and fetch previous assessments if user is logged in
   useEffect(() => {
@@ -92,6 +93,7 @@ function MainContent() {
 
       // Show referral branding ONLY when opened via an explicit referral link URL
       if (isFreshUrlRef && activeRefCode) {
+        setShowHomeSplash(false);
         getAdvisorByRefApi(activeRefCode).then((advisor) => {
           if (advisor && advisor.name) {
             setReferralAdvisor(advisor);
@@ -107,6 +109,12 @@ function MainContent() {
       } else {
         setReferralAdvisor(null);
         setShowReferralSplash(false);
+        try {
+          if (sessionStorage.getItem("ff_home_welcome_shown") !== "1") {
+            sessionStorage.setItem("ff_home_welcome_shown", "1");
+            setShowHomeSplash(true);
+          }
+        } catch (e) {}
       }
 
       const isFormsAccess =
@@ -470,13 +478,21 @@ function MainContent() {
         />
       )}
 
+      {/* Initial Plain Home Welcome Fade */}
+      {showHomeSplash && !showReferralSplash && activeTab === "landing" && portalMode !== "admin" && (
+        <WelcomeSplash
+          variant="home"
+          durationMs={2600}
+          onDone={() => setShowHomeSplash(false)}
+        />
+      )}
+
       {/* Referral Welcome Popup Animation */}
       {showReferralSplash && referralAdvisor?.name && activeTab === "landing" && portalMode !== "admin" && (
         <WelcomeSplash
           variant="referral"
           name={referralAdvisor.name}
-          designation={referralAdvisor.designation || "Certified Financial Advisor"}
-          durationMs={3400}
+          durationMs={3000}
           onDone={() => setShowReferralSplash(false)}
         />
       )}

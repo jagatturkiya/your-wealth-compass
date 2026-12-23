@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from "react";
 
 export default function WelcomeSplash({
-  variant = "admin", // "admin" | "referral"
+  variant = "home", // "home" | "referral" | "admin"
   name = "",
-  durationMs = 3200,
+  durationMs = 3000,
   onDone
 }) {
   const onDoneRef = useRef(onDone);
@@ -42,16 +42,22 @@ export default function WelcomeSplash({
       >
         {isAdmin ? (
           <>
-            <div className="ff-welcome-eyebrow">Welcome to the Admin Panel</div>
+            <div className="ff-welcome-eyebrow">
+              Welcome to Your Wealth Compass Admin Panel
+            </div>
             <h1 className="ff-welcome-fullscreen-text">
-              Welcome,{" "}
               <span className="ff-serif-gold">{cleanName || "Jagat Turkiya"}</span>
             </h1>
           </>
         ) : (
-          <h1 className="ff-welcome-fullscreen-text">
-            Welcome to <span className="ff-serif-gold">Your Wealth Compass</span>
-          </h1>
+          <>
+            <h1 className="ff-welcome-fullscreen-text">
+              Welcome to <span className="ff-serif-gold">Your Wealth Compass</span>
+            </h1>
+            {variant === "referral" && cleanName && (
+              <div className="ff-welcome-ref-subname">{cleanName}</div>
+            )}
+          </>
         )}
       </div>
     </div>

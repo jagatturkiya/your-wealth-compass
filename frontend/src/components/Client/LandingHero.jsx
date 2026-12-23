@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import {
   ArrowRight, Shield, Activity, TrendingUp, Check,
   Plane, Home, GraduationCap, Heart, PiggyBank,
@@ -64,13 +64,36 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
     return "₹" + Math.round(v).toLocaleString("en-IN");
   };
 
-  const referralNameParts = (() => {
-    const raw = (referralAdvisor?.name || "").trim();
-    if (!raw) return null;
-    const words = raw.split(/\s+/).filter(Boolean);
-    if (words.length === 1) return { top: words[0], bottom: "" };
-    return { top: words[0], bottom: words.slice(1).join(" ") };
-  })();
+  const refNameText = (referralAdvisor?.name || "").trim();
+
+  useEffect(() => {
+    const els = document.querySelectorAll(".ff-scroll-reveal");
+    if (!els.length) return;
+    if (typeof IntersectionObserver === "undefined") {
+      els.forEach((el) => el.classList.add("is-visible"));
+      return;
+    }
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+    );
+    els.forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const wallRows = refNameText
+    ? Array.from({ length: 11 }, (_, i) => ({
+        id: i,
+        offset: i % 2 === 1
+      }))
+    : [];
 
   return (
     <div style={{ width: "100%", overflowX: "hidden" }}>
@@ -92,18 +115,25 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
           boxSizing: "border-box"
         }}
       >
-        {/* Fintech corner split advisor name (only shown on explicit referral URL) */}
-        {referralNameParts && (
-          <div className="ff-hero-ref-corners" aria-hidden="true">
-            <span className="ff-hero-ref-corner ff-hero-ref-top-right">
-              {referralNameParts.top}
-            </span>
-            {referralNameParts.bottom && (
-              <span className="ff-hero-ref-corner ff-hero-ref-bottom-left">
-                {referralNameParts.bottom}
-              </span>
-            )}
-          </div>
+        {/* Full-background advisor name wall with soft black center fade (only on referral URL) */}
+        {refNameText && (
+          <>
+            <div className="ff-hero-ref-wall" aria-hidden="true">
+              {wallRows.map((row) => (
+                <div
+                  key={row.id}
+                  className={`ff-hero-ref-wall-row${row.offset ? " is-offset" : ""}`}
+                >
+                  {Array.from({ length: 5 }, (_, j) => (
+                    <span key={j} className="ff-hero-ref-wall-word">
+                      {refNameText}
+                    </span>
+                  ))}
+                </div>
+              ))}
+            </div>
+            <div className="ff-hero-center-mask" aria-hidden="true" />
+          </>
         )}
 
         {/* HERO CENTERED SKY CONTENT CONTAINER */}
@@ -196,15 +226,7 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
                 const IconComponent = item.icon;
                 const isActive = hoveredGoalIndex !== null ? hoveredGoalIndex === idx : activeGoalIndex === idx;
 
-                const referralNameParts = (() => {
-    const raw = (referralAdvisor?.name || "").trim();
-    if (!raw) return null;
-    const words = raw.split(/\s+/).filter(Boolean);
-    if (words.length === 1) return { top: words[0], bottom: "" };
-    return { top: words[0], bottom: words.slice(1).join(" ") };
-  })();
-
-  return (
+                return (
                   <div
                     key={item.label}
                     onClick={() => setActiveGoalIndex(idx)}
@@ -268,14 +290,14 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
       {/* =========================================================
          SECTION 1.5 — INTERACTIVE LIVE DIAGNOSTIC SIMULATOR
          ========================================================= */}
-      <section className="ff-simulator-section">
+      <section className="ff-simulator-section ff-scroll-reveal">
         <InteractivePreviewSimulator onStartFullAssessment={scrollToAssessment} />
       </section>
 
       {/* =========================================================
          SECTION 2 — INFLATION & COST OF TIME ESCALATION VISUALIZER
          ========================================================= */}
-      <section className="ff-section-2" style={{ padding: "44px 24px 80px", maxWidth: 1140, margin: "0 auto", textAlign: "center" }}>
+      <section className="ff-section-2 ff-scroll-reveal" style={{ padding: "44px 24px 80px", maxWidth: 1140, margin: "0 auto", textAlign: "center" }}>
 
         {/* Section Title */}
         <div style={{ marginBottom: 64 }}>
@@ -354,7 +376,7 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
       {/* =========================================================
          SECTION 3 — ASSESSMENT CTA (STREAMLINED)
          ========================================================= */}
-      <section className="ff-cta-section" style={{ padding: "40px 24px 60px", maxWidth: 1140, margin: "0 auto" }}>
+      <section className="ff-cta-section ff-scroll-reveal" style={{ padding: "40px 24px 60px", maxWidth: 1140, margin: "0 auto" }}>
         {/* Card 1: Start Full Assessment */}
         <div className="ff-cta-card-inner">
           <div>
@@ -377,7 +399,7 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
       {/* =========================================================
          SECTION 4 — MINIMAL FOOTER WITH WORKING MODAL LINKS
          ========================================================= */}
-      <footer className="ff-landing-footer">
+      <footer className="ff-landing-footer ff-scroll-reveal">
         <div style={{ maxWidth: 1140, margin: "0 auto", display: "flex", flexDirection: "column", alignItems: "center", gap: 14 }}>
           <div style={{ fontSize: 20, fontWeight: 700, fontFamily: "var(--font-serif)", color: "var(--text-main)" }}>
             Your<span style={{ color: "var(--accent-gold)" }}>Wealth</span>Compass

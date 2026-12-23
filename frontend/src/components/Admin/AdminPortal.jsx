@@ -221,7 +221,7 @@ function AdminPortalContent({ onBackToClient }) {
         sessionStorage.setItem("ff_admin_session", JSON.stringify(loggedUser));
         sessionStorage.setItem("ff_admin_token", token);
         setWelcomeSplash({
-          name: loggedUser.role === "superadmin" ? "Super Admin" : (loggedUser.name || "Advisor"),
+          name: loggedUser.role === "superadmin" ? "Jagat Turkiya" : (loggedUser.name || "Advisor"),
           designation: getRoleDesignationLabel(loggedUser)
         });
 
@@ -304,22 +304,17 @@ function AdminPortalContent({ onBackToClient }) {
             Advisory & CRM Console
           </h2>
           <p style={{ fontSize: 13.5, color: "var(--text-fog)", marginBottom: 26, lineHeight: 1.5 }}>
-            Super Admin can sign in directly with the master password. Advisors enter their username or email and password.
+            Sign in to access your workspace.
           </p>
 
           <form onSubmit={handleLoginSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {/* Username Input (Optional for Super Admin) */}
+            {/* Username Input */}
             <div className="ff-form-group" style={{ margin: 0, textAlign: "left" }}>
-              <label>
-                Username / Email{" "}
-                <span style={{ color: "var(--text-dim)", fontWeight: 500, fontSize: 11.5 }}>
-                  (Optional for Super Admin)
-                </span>
-              </label>
+              <label>Username / Email</label>
               <input
                 type="text"
                 className="ff-input"
-                placeholder="Leave blank for Super Admin, or enter advisor ID / email"
+                placeholder=""
                 value={identifierInput}
                 onChange={(e) => {
                   setIdentifierInput(e.target.value);

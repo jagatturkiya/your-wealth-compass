@@ -1,49 +1,31 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 /* =========================================================
-   REFERRAL ADVISOR BYLINE (Clean Editorial Credit Line)
+   HERO REFERRAL BACKGROUND NAME (Plain Subtle Black Theme)
    ========================================================= */
-.ff-referral-byline {
-  display: inline-flex;
+.ff-hero-ref-bg-name {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
   align-items: center;
   justify-content: center;
-  gap: 14px;
-  margin-bottom: 24px;
-  max-width: 100%;
-  animation: ffBylineFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.ff-referral-byline-line {
-  width: clamp(20px, 4vw, 48px);
-  height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(201, 154, 75, 0.55) 100%);
-  flex-shrink: 0;
-}
-
-.ff-referral-byline-line:last-child {
-  background: linear-gradient(90deg, rgba(201, 154, 75, 0.55) 0%, transparent 100%);
-}
-
-.ff-referral-byline-text {
+  padding: 64px 4vw 0;
   font-family: var(--font-serif);
-  font-size: clamp(13px, 1.5vw, 15.5px);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  color: rgba(243, 239, 230, 0.82);
-}
-
-.ff-referral-byline-text b {
-  font-weight: 700;
-  color: var(--accent-gold);
-}
-
-@keyframes ffBylineFade {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: translateY(0); }
+  font-weight: 800;
+  font-size: clamp(44px, 12vw, 180px);
+  line-height: 0.95;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  text-align: center;
+  word-break: break-word;
+  color: rgba(255, 255, 255, 0.045);
+  pointer-events: none;
+  user-select: none;
 }
 
 /* =========================================================
-   FULLSCREEN WELCOME FADE-IN / FADE-OUT (Luxury Ambient BG)
+   FULLSCREEN WELCOME FADE-IN / FADE-OUT (Plain Black)
    ========================================================= */
 .ff-welcome-fullscreen {
   position: fixed;
@@ -53,7 +35,7 @@
   align-items: center;
   justify-content: center;
   padding: 32px 24px;
-  background: radial-gradient(ellipse at 50% 48%, #12100B 0%, #07080C 62%, #050609 100%);
+  background-color: #07080C;
   text-align: center;
   pointer-events: all;
   user-select: none;
@@ -61,51 +43,6 @@
   animation-name: ffWelcomeScreenFade;
   animation-timing-function: ease-in-out;
   animation-fill-mode: forwards;
-}
-
-.ff-welcome-bg-grid {
-  position: absolute;
-  inset: 0;
-  background-image: radial-gradient(rgba(201, 154, 75, 0.11) 1px, transparent 1px);
-  background-size: 38px 38px;
-  mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7) 0%, transparent 72%);
-  -webkit-mask-image: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.7) 0%, transparent 72%);
-  pointer-events: none;
-}
-
-.ff-welcome-bg-glow {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: min(760px, 95vw);
-  height: min(460px, 60vh);
-  background: radial-gradient(ellipse at center, rgba(201, 154, 75, 0.2) 0%, rgba(201, 154, 75, 0.05) 45%, transparent 72%);
-  filter: blur(55px);
-  pointer-events: none;
-}
-
-.ff-welcome-bg-ring {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  border-radius: 50%;
-  transform: translate(-50%, -50%);
-  border: 1px solid rgba(201, 154, 75, 0.12);
-  pointer-events: none;
-}
-
-.ff-welcome-bg-ring-1 {
-  width: min(440px, 78vw);
-  height: min(440px, 78vw);
-  animation: ffWelcomeRing 3.4s ease-out forwards;
-}
-
-.ff-welcome-bg-ring-2 {
-  width: min(680px, 118vw);
-  height: min(680px, 118vw);
-  border-color: rgba(201, 154, 75, 0.07);
-  animation: ffWelcomeRing 3.8s ease-out forwards;
 }
 
 .ff-welcome-fullscreen-content {
@@ -120,10 +57,10 @@
 .ff-welcome-eyebrow {
   font-family: var(--font-sans);
   font-size: clamp(11px, 1.25vw, 13px);
-  font-weight: 700;
-  letter-spacing: 0.26em;
+  font-weight: 600;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: rgba(229, 195, 120, 0.8);
+  color: var(--text-fog);
   margin-bottom: 14px;
 }
 
@@ -135,33 +72,6 @@
   letter-spacing: -0.02em;
   color: var(--text-main);
   margin: 0;
-  text-shadow: 0 8px 36px rgba(0, 0, 0, 0.75);
-}
-
-.ff-welcome-advisor-line {
-  margin-top: 22px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-}
-
-.ff-welcome-line {
-  width: clamp(28px, 6vw, 72px);
-  height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(201, 154, 75, 0.65) 100%);
-}
-
-.ff-welcome-line:last-child {
-  background: linear-gradient(90deg, rgba(201, 154, 75, 0.65) 0%, transparent 100%);
-}
-
-.ff-welcome-advisor-name {
-  font-family: var(--font-serif);
-  font-size: clamp(16px, 2.2vw, 24px);
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  color: var(--accent-gold);
 }
 
 @keyframes ffWelcomeScreenFade {
@@ -172,25 +82,15 @@
 }
 
 @keyframes ffWelcomeTextFade {
-  0% { opacity: 0; transform: translateY(12px) scale(0.98); }
-  24% { opacity: 1; transform: translateY(0) scale(1); }
-  72% { opacity: 1; transform: translateY(0) scale(1); }
-  100% { opacity: 0; transform: translateY(-6px) scale(1.01); }
-}
-
-@keyframes ffWelcomeRing {
-  0% { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
-  35% { opacity: 1; }
-  100% { opacity: 0.35; transform: translate(-50%, -50%) scale(1.06); }
+  0% { opacity: 0; transform: translateY(10px); }
+  24% { opacity: 1; transform: translateY(0); }
+  72% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-6px); }
 }
 
 @media (max-width: 600px) {
-  .ff-referral-byline {
-    gap: 10px;
-    margin-bottom: 20px;
-  }
-  .ff-referral-byline-line {
-    width: 18px;
+  .ff-hero-ref-bg-name {
+    font-size: clamp(36px, 14vw, 72px);
   }
 }
 
@@ -749,11 +649,8 @@ body {
 .ff-hero-background::before {
   content: '';
   position: absolute;
-  top: -100px;
-  right: -100px;
-  width: 700px;
-  height: 700px;
-  background: radial-gradient(circle, rgba(201, 154, 75, 0.12) 0%, rgba(13, 14, 21, 0) 70%);
+  inset: 0;
+  background: none;
   pointer-events: none;
   z-index: 1;
 }

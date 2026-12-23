@@ -84,23 +84,12 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
           boxSizing: "border-box"
         }}
       >
-
-
-        {/* Layer 2: Golden Radial Backdrop Glow Behind CTA */}
-        <div
-          style={{
-            position: "absolute",
-            top: "45%",
-            left: "50%",
-            transform: "translate(-50%, -50%)",
-            width: 500,
-            height: 300,
-            background: "radial-gradient(ellipse at center, rgba(201, 154, 75, 0.18) 0%, rgba(7, 8, 12, 0) 70%)",
-            filter: "blur(50px)",
-            pointerEvents: "none",
-            zIndex: 2
-          }}
-        />
+        {/* Plain subtle background advisor name (shown only on referral link) */}
+        {referralAdvisor?.name && (
+          <div className="ff-hero-ref-bg-name" aria-hidden="true">
+            {referralAdvisor.name}
+          </div>
+        )}
 
         {/* HERO CENTERED SKY CONTENT CONTAINER */}
         <div
@@ -116,7 +105,7 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
           }}
         >
           {/* Powered by ApkaCoach */}
-          <div style={{ marginBottom: referralAdvisor?.name ? 14 : 22, display: "inline-flex", alignItems: "center", gap: 7, opacity: 0.9 }}>
+          <div style={{ marginBottom: 22, display: "inline-flex", alignItems: "center", gap: 7, opacity: 0.9 }}>
             <span style={{ fontSize: 12, color: "var(--text-fog)", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 600 }}>
               powered by
             </span>
@@ -130,16 +119,6 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
               <img src="/apkacoach-logo-dark.png" alt="ApkaCoach" style={{ height: 20, width: "auto", verticalAlign: "middle" }} />
             </a>
           </div>
-
-          {referralAdvisor?.name && (
-            <div className="ff-referral-byline">
-              <span className="ff-referral-byline-line" />
-              <span className="ff-referral-byline-text">
-                Your Wealth Compass by <b>{referralAdvisor.name}</b>
-              </span>
-              <span className="ff-referral-byline-line" />
-            </div>
-          )}
 
           {/* Headline Positioned Cleanly in Sky Region */}
           <h1

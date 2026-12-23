@@ -1,27 +1,47 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 /* =========================================================
-   HERO REFERRAL BACKGROUND NAME (Plain Subtle Black Theme)
+   HERO REFERRAL CORNER SPLIT (Fintech Editorial Typography)
    ========================================================= */
-.ff-hero-ref-bg-name {
+.ff-hero-ref-corners {
   position: absolute;
   inset: 0;
   z-index: 2;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 64px 4vw 0;
-  font-family: var(--font-serif);
-  font-weight: 800;
-  font-size: clamp(44px, 12vw, 180px);
-  line-height: 0.95;
-  letter-spacing: 0.03em;
-  text-transform: uppercase;
-  text-align: center;
-  word-break: break-word;
-  color: rgba(255, 255, 255, 0.045);
   pointer-events: none;
   user-select: none;
+  overflow: hidden;
+}
+
+.ff-hero-ref-corner {
+  position: absolute;
+  font-family: 'Space Grotesk', var(--font-sans);
+  font-weight: 700;
+  font-size: clamp(64px, 11.5vw, 184px);
+  line-height: 0.88;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  max-width: 78vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ff-hero-ref-top-right {
+  top: 76px;
+  right: 28px;
+  text-align: right;
+  color: rgba(255, 255, 255, 0.05);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.02) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.ff-hero-ref-bottom-left {
+  bottom: 22px;
+  left: 28px;
+  text-align: left;
+  color: transparent;
+  -webkit-text-stroke: 1.25px rgba(255, 255, 255, 0.09);
 }
 
 /* =========================================================
@@ -88,9 +108,23 @@
   100% { opacity: 0; transform: translateY(-6px); }
 }
 
-@media (max-width: 600px) {
-  .ff-hero-ref-bg-name {
-    font-size: clamp(36px, 14vw, 72px);
+@media (max-width: 768px) {
+  .ff-hero-ref-corner {
+    font-size: clamp(40px, 13.5vw, 76px);
+    letter-spacing: -0.04em;
+    max-width: 88vw;
+  }
+  .ff-hero-ref-top-right {
+    top: 66px;
+    right: 16px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.025) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .ff-hero-ref-bottom-left {
+    bottom: 18px;
+    left: 16px;
+    -webkit-text-stroke: 1px rgba(255, 255, 255, 0.11);
   }
 }
 
@@ -98,7 +132,7 @@
    9.8/10 LUXURY INSTITUTIONAL DESIGN SYSTEM (Apple / Stripe / Mercury)
    ========================================================= */
 :root {
-  --font-serif: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-serif: 'Space Grotesk', 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-sans: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
   --font-mono: 'JetBrains Mono', monospace;
 

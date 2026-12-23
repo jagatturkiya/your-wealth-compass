@@ -87,24 +87,26 @@ function MainContent() {
           isFreshUrlRef = true;
           localStorage.setItem("ff_referral_code", activeRefCode);
           sessionStorage.setItem("ff_referral_code", activeRefCode);
-        } else {
-          activeRefCode = getActiveReferralCode();
         }
       } catch (e) {}
 
-      if (activeRefCode) {
+      // Show referral branding ONLY when opened via an explicit referral link URL
+      if (isFreshUrlRef && activeRefCode) {
         getAdvisorByRefApi(activeRefCode).then((advisor) => {
           if (advisor && advisor.name) {
             setReferralAdvisor(advisor);
             try {
               const splashKey = `ff_ref_welcome_shown_${activeRefCode}`;
-              if (isFreshUrlRef && sessionStorage.getItem(splashKey) !== "1") {
+              if (sessionStorage.getItem(splashKey) !== "1") {
                 sessionStorage.setItem(splashKey, "1");
                 setShowReferralSplash(true);
               }
             } catch (e) {}
           }
         });
+      } else {
+        setReferralAdvisor(null);
+        setShowReferralSplash(false);
       }
 
       const isFormsAccess =

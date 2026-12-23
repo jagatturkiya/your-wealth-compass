@@ -314,7 +314,7 @@ function AdminPortalContent({ onBackToClient }) {
               <input
                 type="text"
                 className="ff-input"
-                placeholder=""
+                placeholder="Enter username or email"
                 value={identifierInput}
                 onChange={(e) => {
                   setIdentifierInput(e.target.value);

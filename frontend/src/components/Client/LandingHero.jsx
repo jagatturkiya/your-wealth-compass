@@ -64,6 +64,14 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
     return "₹" + Math.round(v).toLocaleString("en-IN");
   };
 
+  const referralNameParts = (() => {
+    const raw = (referralAdvisor?.name || "").trim();
+    if (!raw) return null;
+    const words = raw.split(/\s+/).filter(Boolean);
+    if (words.length === 1) return { top: words[0], bottom: "" };
+    return { top: words[0], bottom: words.slice(1).join(" ") };
+  })();
+
   return (
     <div style={{ width: "100%", overflowX: "hidden" }}>
       {/* =========================================================
@@ -84,10 +92,17 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
           boxSizing: "border-box"
         }}
       >
-        {/* Plain subtle background advisor name (shown only on referral link) */}
-        {referralAdvisor?.name && (
-          <div className="ff-hero-ref-bg-name" aria-hidden="true">
-            {referralAdvisor.name}
+        {/* Fintech corner split advisor name (only shown on explicit referral URL) */}
+        {referralNameParts && (
+          <div className="ff-hero-ref-corners" aria-hidden="true">
+            <span className="ff-hero-ref-corner ff-hero-ref-top-right">
+              {referralNameParts.top}
+            </span>
+            {referralNameParts.bottom && (
+              <span className="ff-hero-ref-corner ff-hero-ref-bottom-left">
+                {referralNameParts.bottom}
+              </span>
+            )}
           </div>
         )}
 
@@ -181,7 +196,15 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
                 const IconComponent = item.icon;
                 const isActive = hoveredGoalIndex !== null ? hoveredGoalIndex === idx : activeGoalIndex === idx;
 
-                return (
+                const referralNameParts = (() => {
+    const raw = (referralAdvisor?.name || "").trim();
+    if (!raw) return null;
+    const words = raw.split(/\s+/).filter(Boolean);
+    if (words.length === 1) return { top: words[0], bottom: "" };
+    return { top: words[0], bottom: words.slice(1).join(" ") };
+  })();
+
+  return (
                   <div
                     key={item.label}
                     onClick={() => setActiveGoalIndex(idx)}

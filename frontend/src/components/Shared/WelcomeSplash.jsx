@@ -26,7 +26,8 @@ export default function WelcomeSplash({
     };
   }, [durationMs]);
 
-  const isAdminWithName = variant === "admin" && name && name.trim();
+  const cleanName = (name || "").trim();
+  const isAdmin = variant === "admin";
 
   return (
     <div
@@ -35,20 +36,39 @@ export default function WelcomeSplash({
       role="status"
       aria-live="polite"
     >
-      <h1
-        className="ff-welcome-fullscreen-text"
+      {/* Ambient Background Design (subtle gold aura + fine compass rings + dot grid) */}
+      <div className="ff-welcome-bg-grid" aria-hidden="true" />
+      <div className="ff-welcome-bg-glow" aria-hidden="true" />
+      <div className="ff-welcome-bg-ring ff-welcome-bg-ring-1" aria-hidden="true" />
+      <div className="ff-welcome-bg-ring ff-welcome-bg-ring-2" aria-hidden="true" />
+
+      <div
+        className="ff-welcome-fullscreen-content"
         style={{ animationDuration: `${durationMs}ms` }}
       >
-        {isAdminWithName ? (
+        {isAdmin ? (
           <>
-            Hey, Welcome <span className="ff-serif-gold">{name.trim()}</span>
+            <div className="ff-welcome-eyebrow">Welcome to the Admin Panel</div>
+            <h1 className="ff-welcome-fullscreen-text">
+              Welcome,{" "}
+              <span className="ff-serif-gold">{cleanName || "Super Admin"}</span>
+            </h1>
           </>
         ) : (
           <>
-            Welcome to <span className="ff-serif-gold">Your Wealth Compass</span>
+            <h1 className="ff-welcome-fullscreen-text">
+              Welcome to <span className="ff-serif-gold">Your Wealth Compass</span>
+            </h1>
+            {cleanName && (
+              <div className="ff-welcome-advisor-line">
+                <span className="ff-welcome-line" />
+                <span className="ff-welcome-advisor-name">{cleanName}</span>
+                <span className="ff-welcome-line" />
+              </div>
+            )}
           </>
         )}
-      </h1>
+      </div>
     </div>
   );
 }

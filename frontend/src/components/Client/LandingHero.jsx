@@ -110,15 +110,24 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
           boxSizing: "border-box"
         }}
       >
-        {/* Single giant full-screen advisor name with soft black center fade (only on referral URL) */}
+        {/* Single giant full-screen advisor name spanning edge-to-edge (only on referral URL) */}
         {refNameWords.length > 0 && (
           <>
             <div className="ff-hero-ref-single" aria-hidden="true">
-              {refNameWords.map((word, idx) => (
-                <span key={idx} className="ff-hero-ref-single-word">
-                  {word}
-                </span>
-              ))}
+              {refNameWords.map((word, idx) => {
+                const len = Math.max(word.length, 3);
+                const vwSize = (182 / len).toFixed(2);
+                const vhCap = (104 / refNameWords.length).toFixed(2);
+                return (
+                  <span
+                    key={idx}
+                    className="ff-hero-ref-single-word"
+                    style={{ fontSize: `min(${vwSize}vw, ${vhCap}svh)` }}
+                  >
+                    {word}
+                  </span>
+                );
+              })}
             </div>
             <div className="ff-hero-center-mask" aria-hidden="true" />
           </>

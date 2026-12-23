@@ -11,7 +11,8 @@
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  padding: 72px 3vw 24px;
+  padding: 58px 0 0;
+  width: 100%;
   pointer-events: none;
   user-select: none;
   overflow: hidden;
@@ -20,16 +21,15 @@
 
 .ff-hero-ref-single-word {
   display: block;
+  width: 100%;
   font-family: 'Space Grotesk', var(--font-sans);
   font-weight: 700;
-  font-size: clamp(68px, 16.5vw, 240px);
-  line-height: 0.92;
-  letter-spacing: -0.04em;
+  line-height: 0.84;
+  letter-spacing: -0.045em;
   text-transform: uppercase;
   white-space: nowrap;
   color: rgba(255, 255, 255, 0.09);
-  max-width: 98vw;
-  overflow: hidden;
+  text-align: center;
 }
 
 /* Soft plain black radial vignette behind centered hero content so advisor name never overlaps text */
@@ -145,12 +145,11 @@
 
 @media (max-width: 768px) {
   .ff-hero-ref-single {
-    padding: 64px 2vw 24px;
-    gap: 6px;
+    padding: 54px 0 0;
+    gap: 2px;
   }
   .ff-hero-ref-single-word {
-    font-size: clamp(56px, 18.5vw, 108px);
-    line-height: 0.98;
+    line-height: 0.88;
     color: rgba(255, 255, 255, 0.095);
   }
   .ff-hero-center-mask {

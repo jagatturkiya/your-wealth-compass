@@ -1,8 +1,8 @@
 import React from "react";
-import { User, LogOut, Plus, FileText } from "lucide-react";
+import { User, LogOut, Plus, FileText, ShieldCheck } from "lucide-react";
 import { useAuth, AUTH_REQUIRED } from "../../context/AuthContext";
 
-export default function HeaderNav({ activeTab, setActiveTab, onResetWizard, onOpenAssessments }) {
+export default function HeaderNav({ activeTab, setActiveTab, onResetWizard, onOpenAssessments, onOpenConsultantLogin }) {
   const { user, logout, openAuthModal, setPortalMode } = useAuth();
 
   const handleGoHome = () => {
@@ -25,6 +25,17 @@ export default function HeaderNav({ activeTab, setActiveTab, onResetWizard, onOp
 
   const handleOpenAssessments = () => {
     if (onOpenAssessments) onOpenAssessments();
+  };
+
+  const handleConsultantLogin = () => {
+    if (typeof onOpenConsultantLogin === "function") {
+      onOpenConsultantLogin();
+      return;
+    }
+    setPortalMode("admin");
+    setActiveTab("admin");
+    window.history.pushState({}, "", "#admin");
+    window.scrollTo({ top: 0, behavior: "smooth" });
   };
 
   const handleLogout = () => {
@@ -63,6 +74,17 @@ export default function HeaderNav({ activeTab, setActiveTab, onResetWizard, onOp
               <span className="ff-btn-text-full">My Assessments</span>
             </button>
           )}
+
+          {/* Consultant Login Button */}
+          <button
+            className="ff-btn-ghost ff-nav-consultant-btn"
+            onClick={handleConsultantLogin}
+            title="Open Financial Consultant / Admin Login"
+          >
+            <ShieldCheck size={15} color="var(--accent-gold)" />
+            <span className="ff-consultant-label-full">Consultant Login</span>
+            <span className="ff-consultant-label-short">Consultant</span>
+          </button>
 
           {/* New Assessment CTA Button with single plus icon */}
           <button

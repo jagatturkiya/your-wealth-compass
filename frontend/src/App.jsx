@@ -114,6 +114,9 @@ function MainContent() {
         setActiveTab("admin");
         return;
       }
+
+      if (typeof setPortalMode === "function") setPortalMode("client");
+      setActiveTab((prev) => (prev === "admin" || prev === "forms" ? "landing" : prev));
     };
 
     evaluateRoute();
@@ -389,11 +392,28 @@ function MainContent() {
     );
   }
 
+  const handleOpenConsultantLogin = () => {
+    if (typeof setPortalMode === "function") setPortalMode("admin");
+    setActiveTab("admin");
+    if (window.location.hash.toLowerCase() !== "#admin") {
+      window.history.pushState({}, "", "#admin");
+    }
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleBackFromAdmin = () => {
+    if (typeof setPortalMode === "function") setPortalMode("client");
+    setActiveTab("landing");
+    const cleanPath = window.location.pathname.replace(/\/adm(in)?|\/frm/gi, "") || "/";
+    window.history.pushState({}, "", cleanPath);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
   // If Admin Portal Mode
   if (portalMode === "admin" || activeTab === "admin") {
     return (
       <div className="ff-app-root">
-        <AdminPortal />
+        <AdminPortal onBackToClient={handleBackFromAdmin} />
       </div>
     );
   }
@@ -405,6 +425,7 @@ function MainContent() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         onResetWizard={() => startAssessmentFlow()}
+        onOpenConsultantLogin={handleOpenConsultantLogin}
         onOpenAssessments={() => {
           if (user && typeof fetchUserAssessments === "function") {
             fetchUserAssessments(user);

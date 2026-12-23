@@ -41,7 +41,7 @@ export default function WelcomeSplash({
       >
         {isAdminWithName ? (
           <>
-            Welcome <span className="ff-serif-gold">{name.trim()}</span> to Your Wealth Compass
+            Hey, Welcome <span className="ff-serif-gold">{name.trim()}</span>
           </>
         ) : (
           <>

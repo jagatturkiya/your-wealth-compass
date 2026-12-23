@@ -221,7 +221,7 @@ function AdminPortalContent({ onBackToClient }) {
         sessionStorage.setItem("ff_admin_session", JSON.stringify(loggedUser));
         sessionStorage.setItem("ff_admin_token", token);
         setWelcomeSplash({
-          name: loggedUser.name || "Advisor",
+          name: loggedUser.role === "superadmin" ? "Super Admin" : (loggedUser.name || "Advisor"),
           designation: getRoleDesignationLabel(loggedUser)
         });
 

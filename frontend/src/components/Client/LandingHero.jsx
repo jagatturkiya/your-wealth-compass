@@ -70,7 +70,7 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
          SECTION 1 — HERO (SKY REGION TEXT & TRANSLUCENT BUILDING BACKGROUND)
          ========================================================= */}
       <section
-        className={`ff-hero-background${referralAdvisor?.name ? " has-referral" : ""}`}
+        className="ff-hero-background"
         style={{
           minHeight: "100svh",
           display: "flex",
@@ -78,23 +78,12 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
           alignItems: "center",
           justifyContent: "center",
           position: "relative",
-          padding: referralAdvisor?.name ? "84px 24px 72px" : "84px 24px 40px",
+          padding: "84px 24px 40px",
           textAlign: "center",
           backgroundColor: "#07080C",
           boxSizing: "border-box"
         }}
       >
-        {/* Designer Advisor Watermark Background (shown when opened via referral link) */}
-        {referralAdvisor?.name && (
-          <div className="ff-referral-watermark" aria-hidden="true">
-            <span className="ff-referral-watermark-eyebrow">PRESENTED BY</span>
-            <div className="ff-referral-watermark-name">{referralAdvisor.name}</div>
-            <div className="ff-referral-watermark-rule" />
-            <span className="ff-referral-watermark-role">
-              {referralAdvisor.designation || "Certified Financial Advisor"}
-            </span>
-          </div>
-        )}
 
 
         {/* Layer 2: Golden Radial Backdrop Glow Behind CTA */}
@@ -127,7 +116,7 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
           }}
         >
           {/* Powered by ApkaCoach */}
-          <div style={{ marginBottom: 22, display: "inline-flex", alignItems: "center", gap: 7, opacity: 0.9 }}>
+          <div style={{ marginBottom: referralAdvisor?.name ? 14 : 22, display: "inline-flex", alignItems: "center", gap: 7, opacity: 0.9 }}>
             <span style={{ fontSize: 12, color: "var(--text-fog)", textTransform: "uppercase", letterSpacing: "0.08em", fontWeight: 600 }}>
               powered by
             </span>
@@ -141,6 +130,16 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
               <img src="/apkacoach-logo-dark.png" alt="ApkaCoach" style={{ height: 20, width: "auto", verticalAlign: "middle" }} />
             </a>
           </div>
+
+          {referralAdvisor?.name && (
+            <div className="ff-referral-byline">
+              <span className="ff-referral-byline-line" />
+              <span className="ff-referral-byline-text">
+                Your Wealth Compass by <b>{referralAdvisor.name}</b>
+              </span>
+              <span className="ff-referral-byline-line" />
+            </div>
+          )}
 
           {/* Headline Positioned Cleanly in Sky Region */}
           <h1
@@ -262,16 +261,6 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
           </div>
 
         </div>
-
-        {referralAdvisor?.name && (
-          <div className="ff-referral-signature">
-            <span className="ff-referral-signature-dot" />
-            <span>
-              Prepared by <b>{referralAdvisor.name}</b>
-              {referralAdvisor.designation ? ` · ${referralAdvisor.designation}` : ""}
-            </span>
-          </div>
-        )}
       </section>
 
       {/* =========================================================

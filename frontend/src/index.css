@@ -1,105 +1,45 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 /* =========================================================
-   REFERRAL ADVISOR BACKGROUND WATERMARK (Editorial Report Style)
+   REFERRAL ADVISOR BYLINE (Clean Editorial Credit Line)
    ========================================================= */
-.ff-referral-watermark {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 96px 6vw 36px;
-  pointer-events: none;
-  user-select: none;
-  overflow: hidden;
-  text-align: center;
-  animation: ffWatermarkFade 1.2s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.ff-referral-watermark-eyebrow {
-  font-family: var(--font-sans);
-  font-size: clamp(10px, 1vw, 13px);
-  font-weight: 700;
-  letter-spacing: 0.48em;
-  text-transform: uppercase;
-  color: rgba(201, 154, 75, 0.24);
-  margin-bottom: 10px;
-}
-
-.ff-referral-watermark-name {
-  font-family: var(--font-serif);
-  font-weight: 800;
-  font-size: clamp(46px, 11.5vw, 176px);
-  line-height: 0.96;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  max-width: 96vw;
-  word-break: break-word;
-  color: rgba(201, 154, 75, 0.055);
-  -webkit-text-stroke: 1.2px rgba(201, 154, 75, 0.16);
-  text-shadow: 0 0 80px rgba(201, 154, 75, 0.08);
-  transform: translateY(-2%);
-}
-
-.ff-referral-watermark-rule {
-  width: clamp(80px, 16vw, 220px);
-  height: 1px;
-  margin: 18px auto 12px;
-  background: linear-gradient(90deg, transparent 0%, rgba(201, 154, 75, 0.28) 50%, transparent 100%);
-}
-
-.ff-referral-watermark-role {
-  font-family: var(--font-sans);
-  font-size: clamp(10px, 1.15vw, 14px);
-  font-weight: 600;
-  letter-spacing: 0.34em;
-  text-transform: uppercase;
-  color: rgba(243, 239, 230, 0.18);
-}
-
-.ff-referral-signature {
-  position: absolute;
-  bottom: 22px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 12;
+.ff-referral-byline {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: rgba(13, 14, 21, 0.72);
-  border: 1px solid rgba(201, 154, 75, 0.25);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  font-size: 12px;
-  color: var(--text-fog);
-  white-space: nowrap;
-  max-width: calc(100vw - 32px);
-  overflow: hidden;
-  text-overflow: ellipsis;
+  justify-content: center;
+  gap: 14px;
+  margin-bottom: 24px;
+  max-width: 100%;
+  animation: ffBylineFade 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
-.ff-referral-signature b {
-  color: var(--accent-gold);
-  font-weight: 700;
-}
-
-.ff-referral-signature-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-gold);
-  box-shadow: 0 0 10px rgba(201, 154, 75, 0.8);
+.ff-referral-byline-line {
+  width: clamp(20px, 4vw, 48px);
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(201, 154, 75, 0.55) 100%);
   flex-shrink: 0;
 }
 
-@keyframes ffWatermarkFade {
-  from { opacity: 0; transform: scale(1.04); }
-  to { opacity: 1; transform: scale(1); }
+.ff-referral-byline-line:last-child {
+  background: linear-gradient(90deg, rgba(201, 154, 75, 0.55) 0%, transparent 100%);
+}
+
+.ff-referral-byline-text {
+  font-family: var(--font-serif);
+  font-size: clamp(13px, 1.5vw, 15.5px);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  color: rgba(243, 239, 230, 0.82);
+}
+
+.ff-referral-byline-text b {
+  font-weight: 700;
+  color: var(--accent-gold);
+}
+
+@keyframes ffBylineFade {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 /* =========================================================
@@ -151,20 +91,12 @@
 }
 
 @media (max-width: 600px) {
-  .ff-referral-watermark-name {
-    font-size: clamp(36px, 14vw, 68px);
-    -webkit-text-stroke: 1px rgba(201, 154, 75, 0.14);
+  .ff-referral-byline {
+    gap: 10px;
+    margin-bottom: 20px;
   }
-  .ff-referral-watermark-eyebrow {
-    letter-spacing: 0.3em;
-  }
-  .ff-referral-watermark-role {
-    letter-spacing: 0.18em;
-  }
-  .ff-referral-signature {
-    bottom: 14px;
-    font-size: 11px;
-    padding: 5px 12px;
+  .ff-referral-byline-line {
+    width: 18px;
   }
 }
 
@@ -1578,9 +1510,6 @@ html, body, #root, .ff-app-container {
     align-items: center !important;
     text-align: center !important;
     box-sizing: border-box !important;
-  }
-  .ff-hero-background.has-referral {
-    padding-bottom: 68px !important;
   }
   .ff-hero-title {
     font-size: clamp(26px, 6.8vw, 32px) !important;

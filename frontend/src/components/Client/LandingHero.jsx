@@ -9,7 +9,7 @@ import { AreaChart, Area, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContai
 import InteractivePreviewSimulator from "./InteractivePreviewSimulator";
 import LiveSocialProofToast from "./LiveSocialProofToast";
 
-export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpenAdvisory }) {
+export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpenAdvisory, referralAdvisor = null }) {
   const [activeGoalIndex, setActiveGoalIndex] = useState(0);
   const [hoveredGoalIndex, setHoveredGoalIndex] = useState(null);
 
@@ -70,20 +70,31 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
          SECTION 1 — HERO (SKY REGION TEXT & TRANSLUCENT BUILDING BACKGROUND)
          ========================================================= */}
       <section
-        className="ff-hero-background"
+        className={`ff-hero-background${referralAdvisor?.name ? " has-referral" : ""}`}
         style={{
-          minHeight: "auto",
+          minHeight: "100svh",
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          justifyContent: "flex-start",
+          justifyContent: "center",
           position: "relative",
-          padding: "125px 24px 50px",
+          padding: referralAdvisor?.name ? "108px 24px 72px" : "108px 24px 40px",
           textAlign: "center",
           backgroundColor: "#07080C",
           boxSizing: "border-box"
         }}
       >
+        {/* Designer Advisor Watermark Background (shown when opened via referral link) */}
+        {referralAdvisor?.name && (
+          <div className="ff-referral-watermark" aria-hidden="true">
+            <span className="ff-referral-watermark-eyebrow">PRESENTED BY</span>
+            <div className="ff-referral-watermark-name">{referralAdvisor.name}</div>
+            <div className="ff-referral-watermark-rule" />
+            <span className="ff-referral-watermark-role">
+              {referralAdvisor.designation || "Certified Financial Advisor"}
+            </span>
+          </div>
+        )}
 
 
         {/* Layer 2: Golden Radial Backdrop Glow Behind CTA */}
@@ -268,6 +279,16 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
           </div>
 
         </div>
+
+        {referralAdvisor?.name && (
+          <div className="ff-referral-signature">
+            <span className="ff-referral-signature-dot" />
+            <span>
+              Prepared by <b>{referralAdvisor.name}</b>
+              {referralAdvisor.designation ? ` · ${referralAdvisor.designation}` : ""}
+            </span>
+          </div>
+        )}
       </section>
 
       {/* =========================================================

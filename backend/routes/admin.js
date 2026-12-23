@@ -37,6 +37,7 @@ function generateAdminToken(user) {
     referralLink: refCode ? `https://www.yourwealthcompass.in/?ref=${refCode}` : "",
     name: user.name,
     role: user.role || "advisor",
+    designation: user.designation || (user.role === "superadmin" ? "Master Administrator" : "Certified Financial Advisor"),
     ts: Date.now()
   };
   return Buffer.from(JSON.stringify(payload)).toString("base64");
@@ -162,6 +163,7 @@ router.post("/auth/login", async (req, res) => {
         username: "superadmin",
         email: identifier ? identifier.toLowerCase().trim() : "admin@yourwealthcompass.in",
         role: "superadmin",
+        designation: "Master Administrator",
         referralCode: "admin",
         referralLink: "https://www.yourwealthcompass.in/?ref=admin"
       };
@@ -228,6 +230,7 @@ router.post("/auth/login", async (req, res) => {
       email: user.email,
       mobile: user.mobile,
       role: user.role,
+      designation: user.designation || (user.role === "superadmin" ? "Master Administrator" : "Certified Financial Advisor"),
       referralCode: refCode,
       referralLink: refLink
     };
@@ -262,6 +265,7 @@ router.post("/verify-pass", (req, res) => {
       username: "superadmin",
       email: "admin@yourwealthcompass.in",
       role: "superadmin",
+      designation: "Master Administrator",
       referralCode: "admin",
       referralLink: "https://www.yourwealthcompass.in/?ref=admin"
     };

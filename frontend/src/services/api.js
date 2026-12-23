@@ -64,6 +64,86 @@ export function getActiveReferralCode() {
   return "";
 }
 
+export function formatRefFallbackName(refCode) {
+  const clean = (refCode || "").trim().toLowerCase();
+  if (!clean) return "";
+  if (clean === "admin" || clean === "superadmin") {
+    return "Your Wealth Compass Advisory";
+  }
+  const stripped = clean.replace(/-[a-z0-9]{4}$/i, "").replace(/[-_]+/g, " ").trim();
+  const base = stripped || clean.replace(/[-_]+/g, " ").trim();
+  return base
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((w) => w.charAt(0).toUpperCase() + w.slice(1))
+    .join(" ");
+}
+
+export async function getAdvisorByRefApi(refCode) {
+  const cleanRef = (refCode || "").trim().toLowerCase();
+  if (!cleanRef) return null;
+
+  // Check local team cache first for instant display
+  let cachedMatch = null;
+  try {
+    const rawTeam = localStorage.getItem("ff_team_users");
+    if (rawTeam) {
+      const teamList = JSON.parse(rawTeam);
+      const baseHandle = cleanRef.includes("-") ? cleanRef.split("-")[0].trim() : cleanRef;
+      const found = Array.isArray(teamList)
+        ? teamList.find((u) => {
+            if (!u) return false;
+            const rc = (u.referralCode || "").toLowerCase();
+            const un = (u.username || "").toLowerCase();
+            const nm = (u.name || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+            return rc === cleanRef || un === cleanRef || un === baseHandle || nm === cleanRef;
+          })
+        : null;
+      if (found && found.name) {
+        cachedMatch = {
+          name: found.name,
+          designation: found.designation || "Certified Financial Advisor",
+          referralCode: found.referralCode || found.username || cleanRef
+        };
+      }
+    }
+  } catch (e) {}
+
+  try {
+    const data = await requestWithFallback(`/reports/advisor-by-ref/${encodeURIComponent(cleanRef)}`);
+    if (data && data.success && data.advisor && data.advisor.name) {
+      try {
+        sessionStorage.setItem("ff_referral_advisor", JSON.stringify(data.advisor));
+        localStorage.setItem("ff_referral_advisor", JSON.stringify(data.advisor));
+      } catch (e) {}
+      return data.advisor;
+    }
+  } catch (err) {
+    console.warn("getAdvisorByRefApi fallback:", err.message);
+  }
+
+  if (cachedMatch) return cachedMatch;
+
+  // Check previously saved advisor info matching this exact code
+  try {
+    const savedRaw = localStorage.getItem("ff_referral_advisor") || sessionStorage.getItem("ff_referral_advisor");
+    if (savedRaw) {
+      const saved = JSON.parse(savedRaw);
+      if (saved && saved.name && (saved.referralCode || "").toLowerCase() === cleanRef) {
+        return saved;
+      }
+    }
+  } catch (e) {}
+
+  const fallbackName = formatRefFallbackName(cleanRef);
+  if (!fallbackName) return null;
+  return {
+    name: fallbackName,
+    designation: "Certified Financial Advisor",
+    referralCode: cleanRef
+  };
+}
+
 export async function sendDualOtpApi({ email, mobile, name, type = "register" }) {
   try {
     const res = await fetch(`${API_BASE_URL}/auth/send-dual-otp`, {
@@ -290,7 +370,13 @@ export async function adminLoginApi(identifier, password) {
     if (password === "work2026@") {
       return {
         success: true,
-        user: { id: "superadmin_master", name: "Super Administrator", email: "admin@apkacoach.com", role: "superadmin" },
+        user: {
+          id: "superadmin_master",
+          name: "Super Administrator",
+          email: "admin@apkacoach.com",
+          role: "superadmin",
+          designation: "Master Administrator"
+        },
         token: "mock_superadmin_token"
       };
     }

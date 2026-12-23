@@ -11,12 +11,14 @@ import AuthModal from "./components/Auth/AuthModal";
 import InteractiveReport from "./components/Client/InteractiveReport";
 import PdfViewer from "./components/Client/PdfViewer";
 import LegalModal from "./components/Shared/LegalModal";
+import WelcomeSplash from "./components/Shared/WelcomeSplash";
 import { AuthProvider, useAuth, AUTH_REQUIRED } from "./context/AuthContext";
 import { AppProvider, useApp } from "./context/AppContext";
 import { ChevronLeft, ChevronRight, ArrowRight, ShieldAlert, FileText } from "lucide-react";
 import FormsPortal from "./components/Forms/FormsPortal";
 import { computeReport } from "./utils/financialEngine";
 import { getCountryConfig } from "./utils/countryData";
+import { getActiveReferralCode, getAdvisorByRefApi } from "./services/api";
 
 function MainContent() {
   const { user, portalMode, setPortalMode, openAuthModal } = useAuth();
@@ -38,6 +40,8 @@ function MainContent() {
   const [submittedLead, setSubmittedLead] = useState(null);
   const [isPdfModalOpen, setIsPdfModalOpen] = useState(false);
   const [pendingPrefillData, setPendingPrefillData] = useState(null);
+  const [referralAdvisor, setReferralAdvisor] = useState(null);
+  const [showReferralSplash, setShowReferralSplash] = useState(false);
 
   // Sync user details and fetch previous assessments if user is logged in
   useEffect(() => {
@@ -70,6 +74,8 @@ function MainContent() {
       const fullUrl = (path + search + hash).toLowerCase();
 
       // Client referral tracking: capture ?ref=... or ?advisor=... or ?partner=...
+      let activeRefCode = "";
+      let isFreshUrlRef = false;
       try {
         const urlParams = new URLSearchParams(window.location.search);
         let refCode = urlParams.get("ref") || urlParams.get("advisor") || urlParams.get("partner") || "";
@@ -77,11 +83,29 @@ function MainContent() {
           refCode = path.split("/ref/")[1].split("/")[0].split("?")[0];
         }
         if (refCode && refCode.trim()) {
-          const cleanRef = refCode.trim().toLowerCase();
-          localStorage.setItem("ff_referral_code", cleanRef);
-          sessionStorage.setItem("ff_referral_code", cleanRef);
+          activeRefCode = refCode.trim().toLowerCase();
+          isFreshUrlRef = true;
+          localStorage.setItem("ff_referral_code", activeRefCode);
+          sessionStorage.setItem("ff_referral_code", activeRefCode);
+        } else {
+          activeRefCode = getActiveReferralCode();
         }
       } catch (e) {}
+
+      if (activeRefCode) {
+        getAdvisorByRefApi(activeRefCode).then((advisor) => {
+          if (advisor && advisor.name) {
+            setReferralAdvisor(advisor);
+            try {
+              const splashKey = `ff_ref_welcome_shown_${activeRefCode}`;
+              if (isFreshUrlRef && sessionStorage.getItem(splashKey) !== "1") {
+                sessionStorage.setItem(splashKey, "1");
+                setShowReferralSplash(true);
+              }
+            } catch (e) {}
+          }
+        });
+      }
 
       const isFormsAccess =
         fullUrl.includes("/forms") ||
@@ -437,9 +461,21 @@ function MainContent() {
       {/* 2. LANDING VIEW */}
       {activeTab === "landing" && (
         <LandingHero
+          referralAdvisor={referralAdvisor}
           onStart={(data) => startAssessmentFlow(data)}
           onOpenAdvisory={() => setLegalModalTab("contact")}
           onOpenLegal={(tab) => setLegalModalTab(tab)}
+        />
+      )}
+
+      {/* Referral Welcome Popup Animation */}
+      {showReferralSplash && referralAdvisor?.name && activeTab === "landing" && portalMode !== "admin" && (
+        <WelcomeSplash
+          variant="referral"
+          name={referralAdvisor.name}
+          designation={referralAdvisor.designation || "Certified Financial Advisor"}
+          durationMs={3400}
+          onDone={() => setShowReferralSplash(false)}
         />
       )}
 

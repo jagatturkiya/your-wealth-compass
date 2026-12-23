@@ -19,6 +19,21 @@ import SystemLogsTable from "./SystemLogsTable";
 import EnquiryTable from "./EnquiryTable";
 import FormResponsesTable from "./FormResponsesTable";
 import AdvisorTeamManager from "./AdvisorTeamManager";
+import WelcomeSplash from "../Shared/WelcomeSplash";
+
+function getRoleDesignationLabel(user) {
+  if (!user) return "";
+  if (user.designation && user.designation.trim()) return user.designation.trim();
+  const roleMap = {
+    superadmin: "Master Administrator",
+    advisor_creator: "Advisor Team Manager",
+    creator: "Advisor Team Manager",
+    it_manager: "IT & Database Manager",
+    admin: "Administrator",
+    advisor: "Certified Financial Advisor"
+  };
+  return roleMap[user.role] || "Financial Advisor";
+}
 
 class AdminErrorBoundary extends React.Component {
   constructor(props) {
@@ -80,6 +95,7 @@ function AdminPortalContent({ onBackToClient }) {
   const [isVerifying, setIsVerifying] = useState(false);
   const [isRefreshing, setIsRefreshing] = useState(false);
   const [copiedMyLink, setCopiedMyLink] = useState(false);
+  const [welcomeSplash, setWelcomeSplash] = useState(null);
 
   const isSuperAdmin = adminUser?.role === "superadmin" || adminUser?.id === "superadmin_master";
   const isAdvisorCreator = adminUser?.role === "advisor_creator" || adminUser?.role === "creator";
@@ -204,6 +220,10 @@ function AdminPortalContent({ onBackToClient }) {
         setAdminToken(token);
         sessionStorage.setItem("ff_admin_session", JSON.stringify(loggedUser));
         sessionStorage.setItem("ff_admin_token", token);
+        setWelcomeSplash({
+          name: loggedUser.name || "Advisor",
+          designation: getRoleDesignationLabel(loggedUser)
+        });
 
         if (loggedUser.role === "advisor_creator" || loggedUser.role === "creator") {
           setActiveTab("team");
@@ -226,6 +246,7 @@ function AdminPortalContent({ onBackToClient }) {
   const handleLogout = () => {
     setAdminUser(null);
     setAdminToken("");
+    setWelcomeSplash(null);
     sessionStorage.removeItem("ff_admin_session");
     sessionStorage.removeItem("ff_admin_token");
     setActiveTab("crm");
@@ -283,24 +304,28 @@ function AdminPortalContent({ onBackToClient }) {
             Advisory & CRM Console
           </h2>
           <p style={{ fontSize: 13.5, color: "var(--text-fog)", marginBottom: 26, lineHeight: 1.5 }}>
-            Sign in to access your assigned client lead workspace.
+            Super Admin can sign in directly with the master password. Advisors enter their username or email and password.
           </p>
 
           <form onSubmit={handleLoginSubmit} style={{ display: "flex", flexDirection: "column", gap: 16 }}>
-            {/* Username Input */}
+            {/* Username Input (Optional for Super Admin) */}
             <div className="ff-form-group" style={{ margin: 0, textAlign: "left" }}>
-              <label>Username / Email / Advisor ID</label>
+              <label>
+                Username / Email{" "}
+                <span style={{ color: "var(--text-dim)", fontWeight: 500, fontSize: 11.5 }}>
+                  (Optional for Super Admin)
+                </span>
+              </label>
               <input
                 type="text"
                 className="ff-input"
-                placeholder="Enter username, email, or handle..."
+                placeholder="Leave blank for Super Admin, or enter advisor ID / email"
                 value={identifierInput}
                 onChange={(e) => {
                   setIdentifierInput(e.target.value);
                   if (authError) setAuthError("");
                 }}
                 autoFocus
-                required
               />
             </div>
 
@@ -423,6 +448,15 @@ function AdminPortalContent({ onBackToClient }) {
 
   return (
     <div className="ff-admin-page">
+      {welcomeSplash && (
+        <WelcomeSplash
+          variant="admin"
+          name={welcomeSplash.name}
+          designation={welcomeSplash.designation}
+          durationMs={2900}
+          onDone={() => setWelcomeSplash(null)}
+        />
+      )}
       
       {/* 1. ADMIN CONSOLE HEADER */}
       <div className="ff-admin-header-card" style={{ marginBottom: 24 }}>

@@ -261,6 +261,55 @@ router.post("/submit", async (req, res) => {
   }
 });
 
+// GET /api/v1/reports/advisor-by-ref/:code — public lookup of advisor display name & designation for referral branding
+router.get("/advisor-by-ref/:code", async (req, res) => {
+  try {
+    const cleanRef = (req.params.code || "").trim().toLowerCase();
+    if (!cleanRef) {
+      return res.status(400).json({ success: false, error: "Referral code is required" });
+    }
+
+    const baseHandle = cleanRef.includes("-") ? cleanRef.split("-")[0].trim() : cleanRef;
+    const escapeRegex = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+
+    const orConditions = [
+      { referralCode: cleanRef },
+      { username: cleanRef },
+      { name: new RegExp("^" + escapeRegex(cleanRef) + "$", "i") }
+    ];
+
+    if (baseHandle && baseHandle !== cleanRef) {
+      orConditions.push({ username: baseHandle });
+      orConditions.push({ referralCode: baseHandle });
+      orConditions.push({ name: new RegExp("^" + escapeRegex(baseHandle) + "$", "i") });
+    }
+
+    const matchedAdvisor = await User.findOne({
+      role: { $in: ["advisor", "superadmin", "creator", "advisor_creator", "admin"] },
+      status: "active",
+      $or: orConditions
+    })
+      .select("name designation referralCode username role")
+      .lean();
+
+    if (!matchedAdvisor) {
+      return res.status(404).json({ success: false, error: "Advisor not found for referral code" });
+    }
+
+    res.json({
+      success: true,
+      advisor: {
+        name: matchedAdvisor.name,
+        designation: matchedAdvisor.designation || (matchedAdvisor.role === "superadmin" ? "Master Administrator" : "Certified Financial Advisor"),
+        referralCode: matchedAdvisor.referralCode || matchedAdvisor.username || cleanRef
+      }
+    });
+  } catch (err) {
+    console.error("advisor-by-ref error:", err);
+    res.status(500).json({ success: false, error: err.message });
+  }
+});
+
 // GET /api/v1/reports/my-assessments — fetch all assessments for a user
 router.get("/my-assessments", async (req, res) => {
   try {

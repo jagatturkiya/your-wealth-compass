@@ -296,8 +296,19 @@ function AdminPortalContent({ onBackToClient }) {
             <ShieldCheck size={32} />
           </div>
 
-          <div style={{ marginBottom: 18, display: "flex", justifyContent: "center" }}>
-            <img src="/apkacoach-logo-dark.png" alt="ApkaCoach" style={{ height: 28, width: "auto" }} />
+          <div
+            style={{
+              marginBottom: 18,
+              display: "flex",
+              justifyContent: "center",
+              fontSize: 22,
+              fontWeight: 700,
+              fontFamily: "var(--font-serif)",
+              color: "var(--text-main)",
+              letterSpacing: "-0.01em"
+            }}
+          >
+            Your<span style={{ color: "var(--accent-gold)", margin: "0 3px" }}>Wealth</span>Compass
           </div>
 
           <h2 style={{ fontSize: 24, fontWeight: 700, color: "var(--text-main)", margin: "0 0 8px", fontFamily: "var(--font-serif)" }}>

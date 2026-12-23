@@ -88,12 +88,7 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
     return () => observer.disconnect();
   }, []);
 
-  const wallRows = refNameText
-    ? Array.from({ length: 11 }, (_, i) => ({
-        id: i,
-        offset: i % 2 === 1
-      }))
-    : [];
+  const refNameWords = refNameText ? refNameText.split(/\s+/).filter(Boolean) : [];
 
   return (
     <div style={{ width: "100%", overflowX: "hidden" }}>
@@ -115,21 +110,14 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
           boxSizing: "border-box"
         }}
       >
-        {/* Full-background advisor name wall with soft black center fade (only on referral URL) */}
-        {refNameText && (
+        {/* Single giant full-screen advisor name with soft black center fade (only on referral URL) */}
+        {refNameWords.length > 0 && (
           <>
-            <div className="ff-hero-ref-wall" aria-hidden="true">
-              {wallRows.map((row) => (
-                <div
-                  key={row.id}
-                  className={`ff-hero-ref-wall-row${row.offset ? " is-offset" : ""}`}
-                >
-                  {Array.from({ length: 5 }, (_, j) => (
-                    <span key={j} className="ff-hero-ref-wall-word">
-                      {refNameText}
-                    </span>
-                  ))}
-                </div>
+            <div className="ff-hero-ref-single" aria-hidden="true">
+              {refNameWords.map((word, idx) => (
+                <span key={idx} className="ff-hero-ref-single-word">
+                  {word}
+                </span>
               ))}
             </div>
             <div className="ff-hero-center-mask" aria-hidden="true" />

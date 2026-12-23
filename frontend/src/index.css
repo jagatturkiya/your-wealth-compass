@@ -1,42 +1,35 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
 
 /* =========================================================
-   FULL-BG ADVISOR NAME WALL + SOFT BLACK CENTER FADE MASK
+   SINGLE GIANT ADVISOR NAME + SOFT BLACK CENTER FADE MASK
    ========================================================= */
-.ff-hero-ref-wall {
+.ff-hero-ref-single {
   position: absolute;
-  inset: -4% -12%;
+  inset: 0;
   z-index: 2;
   display: flex;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: clamp(10px, 2vh, 22px);
+  padding: 72px 3vw 24px;
   pointer-events: none;
   user-select: none;
   overflow: hidden;
+  text-align: center;
 }
 
-.ff-hero-ref-wall-row {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: clamp(28px, 4vw, 64px);
-  white-space: nowrap;
-}
-
-.ff-hero-ref-wall-row.is-offset {
-  transform: translateX(-8%);
-}
-
-.ff-hero-ref-wall-word {
+.ff-hero-ref-single-word {
+  display: block;
   font-family: 'Space Grotesk', var(--font-sans);
   font-weight: 700;
-  font-size: clamp(46px, 8.5vw, 128px);
-  line-height: 0.96;
-  letter-spacing: -0.03em;
+  font-size: clamp(68px, 16.5vw, 240px);
+  line-height: 0.92;
+  letter-spacing: -0.04em;
   text-transform: uppercase;
-  color: rgba(255, 255, 255, 0.08);
-  flex-shrink: 0;
+  white-space: nowrap;
+  color: rgba(255, 255, 255, 0.09);
+  max-width: 98vw;
+  overflow: hidden;
 }
 
 /* Soft plain black radial vignette behind centered hero content so advisor name never overlaps text */
@@ -46,10 +39,10 @@
   z-index: 4;
   pointer-events: none;
   background: radial-gradient(
-    ellipse 52% 52% at 50% 50%,
-    rgba(7, 8, 12, 0.98) 0%,
-    rgba(7, 8, 12, 0.92) 38%,
-    rgba(7, 8, 12, 0.5) 66%,
+    ellipse 52% 48% at 50% 50%,
+    rgba(7, 8, 12, 0.96) 0%,
+    rgba(7, 8, 12, 0.86) 38%,
+    rgba(7, 8, 12, 0.42) 66%,
     rgba(7, 8, 12, 0) 100%
   );
 }
@@ -151,23 +144,21 @@
 }
 
 @media (max-width: 768px) {
-  .ff-hero-ref-wall {
-    inset: -2% -20%;
-    gap: 14px;
+  .ff-hero-ref-single {
+    padding: 64px 2vw 24px;
+    gap: 6px;
   }
-  .ff-hero-ref-wall-row {
-    gap: 24px;
-  }
-  .ff-hero-ref-wall-word {
-    font-size: clamp(44px, 13.5vw, 72px);
-    color: rgba(255, 255, 255, 0.085);
+  .ff-hero-ref-single-word {
+    font-size: clamp(56px, 18.5vw, 108px);
+    line-height: 0.98;
+    color: rgba(255, 255, 255, 0.095);
   }
   .ff-hero-center-mask {
     background: radial-gradient(
-      ellipse 88% 48% at 50% 50%,
-      rgba(7, 8, 12, 0.98) 0%,
-      rgba(7, 8, 12, 0.9) 42%,
-      rgba(7, 8, 12, 0.45) 70%,
+      ellipse 88% 46% at 50% 50%,
+      rgba(7, 8, 12, 0.96) 0%,
+      rgba(7, 8, 12, 0.86) 42%,
+      rgba(7, 8, 12, 0.4) 70%,
       rgba(7, 8, 12, 0) 100%
     );
   }

@@ -78,7 +78,7 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
           alignItems: "center",
           justifyContent: "center",
           position: "relative",
-          padding: referralAdvisor?.name ? "108px 24px 72px" : "108px 24px 40px",
+          padding: referralAdvisor?.name ? "84px 24px 72px" : "84px 24px 40px",
           textAlign: "center",
           backgroundColor: "#07080C",
           boxSizing: "border-box"
@@ -150,7 +150,7 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
               lineHeight: 1.15,
               fontWeight: 600,
               color: "var(--text-main)",
-              marginBottom: 24,
+              marginBottom: 34,
               fontFamily: "var(--font-serif)",
               letterSpacing: "-0.02em",
               textShadow: "0 4px 24px rgba(0, 0, 0, 0.9)"
@@ -159,23 +159,6 @@ export default function LandingHero({ onStart, onStartWizard, onOpenLegal, onOpe
             Every goal has a date. <br className="ff-desktop-br" />
             <span className="ff-serif-gold">Let's fund it on time.</span>
           </h1>
-
-          {/* Tightened 2-Line Subtitle Paragraph */}
-          <p
-            className="ff-hero-subtitle"
-            style={{
-              fontSize: "clamp(15px, 1.8vw, 17px)",
-              fontWeight: 500,
-              color: "var(--text-ivory)",
-              maxWidth: 680,
-              margin: "0 auto 34px",
-              lineHeight: 1.6,
-              textShadow: "0 2px 10px rgba(0, 0, 0, 0.8)",
-              opacity: 0.95
-            }}
-          >
-            Answer a few questions to uncover your financial gaps across cash flow, protection, retirement, and investments.
-          </p>
 
           {/* Primary CTA Button */}
           <button
